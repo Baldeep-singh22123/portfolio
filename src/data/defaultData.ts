@@ -7,6 +7,7 @@ import {
   ProjectItem,
 } from '../types';
 import avatarImg from '../assets/avatar.jpg';
+import weatherAppProofImg from '../assets/images/weather_proof_1788281092399.jpg';
 
 export const initialProfileData: ProfileData = {
   name: 'Baldeep Singh',
@@ -184,6 +185,8 @@ export const initialProjects: ProjectItem[] = [
     metrics: ['Real-time Weather Adaptation', 'Prompt-Engineered Recommendations'],
     githubUrl: 'https://github.com/baldeep-singh-ai',
     liveDemoUrl: 'https://github.com/baldeep-singh-ai',
+    proofImageUrl: weatherAppProofImg,
+    proofTitle: 'Weather Outfit Suggester Live Working Dashboard Proof',
     featured: true,
     image: '',
     architectureDetails: [

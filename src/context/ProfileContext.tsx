@@ -45,7 +45,7 @@ interface ProfileContextType {
 
 const ProfileContext = createContext<ProfileContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'baldeep_portfolio_data_v10';
+const LOCAL_STORAGE_KEY = 'baldeep_portfolio_data_v11';
 
 export const ProfileProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [profile, setProfile] = useState<ProfileData>(() => {
@@ -105,7 +105,18 @@ export const ProfileProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_projects`);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed.filter((p: ProjectItem) => p.id !== 'proj-3') : initialProjects;
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter((p: ProjectItem) => p.id !== 'proj-3')
+            .map((p: ProjectItem) => {
+              const defaultP = initialProjects.find((ip) => ip.id === p.id);
+              return {
+                ...p,
+                proofImageUrl: p.proofImageUrl || defaultP?.proofImageUrl,
+                proofTitle: p.proofTitle || defaultP?.proofTitle,
+              };
+            });
+        }
       }
       return initialProjects;
     } catch {

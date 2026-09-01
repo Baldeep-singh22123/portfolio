@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useProfile } from '../context/ProfileContext';
 import { 
   ExternalLink, 
@@ -7,11 +7,22 @@ import {
   CheckCircle2, 
   Sparkles,
   ShieldCheck,
-  Cpu
+  Cpu,
+  Image as ImageIcon
 } from 'lucide-react';
+import { ProjectItem } from '../types';
+import { ProjectProofModal } from './ProjectProofModal';
 
 export const ProjectsSection: React.FC = () => {
   const { projects, setSelectedProject } = useProfile();
+  const [proofModalProject, setProofModalProject] = useState<ProjectItem | null>(null);
+
+  const handleProofClick = (e: React.MouseEvent, project: ProjectItem) => {
+    if (project.proofImageUrl) {
+      e.preventDefault();
+      setProofModalProject(project);
+    }
+  };
 
   return (
     <section id="projects" className="py-20 bg-[#F9F9FB]">
@@ -95,7 +106,17 @@ export const ProjectsSection: React.FC = () => {
                   <span>Details</span>
                 </button>
 
-                {project.liveDemoUrl && (
+                {project.proofImageUrl ? (
+                  <button
+                    id={`proof-btn-${project.id}`}
+                    onClick={(e) => handleProofClick(e, project)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#1A1A1A] text-white hover:bg-blue-600 transition-all duration-150 shadow-xs cursor-pointer"
+                  >
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <span>Proof</span>
+                    <ImageIcon className="w-3.5 h-3.5 text-blue-300" />
+                  </button>
+                ) : project.liveDemoUrl ? (
                   <a
                     id={`proof-btn-${project.id}`}
                     href={project.liveDemoUrl}
@@ -107,7 +128,7 @@ export const ProjectsSection: React.FC = () => {
                     <span>Proof</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                )}
+                ) : null}
               </div>
 
             </div>
@@ -115,6 +136,18 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
       </div>
+
+      {/* Proof Viewer Modal */}
+      {proofModalProject && (
+        <ProjectProofModal
+          isOpen={!!proofModalProject}
+          onClose={() => setProofModalProject(null)}
+          title={proofModalProject.title}
+          category={proofModalProject.category}
+          imageUrl={proofModalProject.proofImageUrl || ''}
+          githubUrl={proofModalProject.githubUrl}
+        />
+      )}
     </section>
   );
 };

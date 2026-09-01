@@ -81,6 +81,8 @@ export interface ProjectItem {
   metrics: string[];
   githubUrl: string;
   liveDemoUrl?: string;
+  proofImageUrl?: string;
+  proofTitle?: string;
   featured: boolean;
   image: string;
   architectureDetails: string[];
